@@ -78,7 +78,7 @@ Se ha utilizado el framework de CSS **Bootstrap 5** desde el CDN para ofrecer de
 ---
 *Página 8: 8. Integración API Externa*
 ## 8. Integración de API Externa
-Como requisito de datos abiertos/externos, se ha conectado con la API de `The Dog API`. 
+Como requisito de datos abiertos/externos, se ha conectado con la API de `fakestore api`. 
 En el **Dashboard**, se utiliza AJAX/Fetch asíncrono en JavaScript para pintar un resumen de 3 razas de perros aleatorias.
 En la vista **`api_externa.php`**, los usuarios pueden listar visualmente estos artículos para ver fotos de perros y su temperamento. 
 
