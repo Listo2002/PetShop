@@ -6,7 +6,7 @@ Proyecto Final DAM2V.
 - **Backend:** PHP 8.x (PDO)
 - **Base de Datos:** MySQL
 - **Frontend:** HTML5, CSS3, JS Vanilla, Bootstrap 5
-- **API Externa:** The Dog API (https://thedogapi.com)
+- **API Externa:** The Dog API (https://fakestoreapi.com)
 
 ## Puesta en Marcha (Instrucciones)
 
@@ -20,7 +20,7 @@ Proyecto Final DAM2V.
    
 3. **Base de Datos:**
    - Abre PHPMyAdmin o tu cliente MySQL.
-   - Crea una base de datos de nombre `techshop` con comandos o simplemente importa el archivo.
+   - Crea una base de datos de nombre `petshop` con comandos o simplemente importa el archivo.
    - Importa el archivo `dump.sql` incluido en la raíz de este proyecto. Esto creará las 4 tablas principales (`usuarios`, `productos`, `pedidos`, `categorias`) y poblará datos iniciales de prueba enfocados en mascotas (incluyendo 20 productos iniciales).
    - Asegúrate de que las credenciales en `config/db.php` coinciden con las de tu servidor local (por defecto usa `root` sin contraseña).
 
