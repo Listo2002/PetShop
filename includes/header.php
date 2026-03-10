@@ -10,7 +10,7 @@ $loggedUser = getLoggedUser($pdo);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PetShop</title>
+    <title>TechShop</title>
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/estilos.css" rel="stylesheet">
@@ -21,7 +21,7 @@ $loggedUser = getLoggedUser($pdo);
     <nav class="navbar navbar-expand-lg navbar-dark nav-petshop shadow-sm">
         <div class="container">
             <a class="navbar-brand" href="dashboard.php">
-                <i class="bi bi-heart-fill text-danger me-1"></i> PetShop
+                <i class="bi bi-heart-fill text-danger me-1"></i> TechShop
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>

@@ -31,14 +31,16 @@ function requireSellerOrAdmin()
     }
 }
 
+//si el usuario es admin o vendedor, devuelve su info, sino false
 function getLoggedUser($pdo)
 {
     if (isLogged()) {
         $stmt = $pdo->prepare("SELECT * FROM usuarios WHERE id = ?");
         $stmt->execute([$_SESSION['usuario_id']]);
-        return $stmt->fetch();
+        $user = $stmt->fetch();
+        return $user ? $user : false;
     }
-    return null;
+    return false;
 }
 
 function sanitizeInput($data)

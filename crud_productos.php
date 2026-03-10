@@ -1,67 +1,82 @@
 <?php
-// crud_productos.php
+/**
+ * crud_productos.php
+ * 
+ * Gestión completa de productos: crear, leer, actualizar y eliminar (CRUD)
+ * Incluye manejo de subida de imágenes locales
+ * Acceso restringido a vendedores y administradores
+ */
 require_once 'config/db.php';
 require_once 'includes/functions.php';
-requireSellerOrAdmin();
+requireSellerOrAdmin(); // Verifica que el usuario sea vendedor o admin
 
-$action = $_GET['action'] ?? 'list';
-$error = '';
-$success = '';
+$action = $_GET['action'] ?? 'list'; // Acción actual: 'list', 'create', 'edit'
+$error = ''; // Almacena mensajes de error
+$success = ''; // Almacena mensajes de éxito
 
-// Acciones
+// Procesar solicitudes POST (crear o actualizar productos)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action_type'])) {
+        // Sanitizar y validar todos los datos del formulario
         $nombre = sanitizeInput($_POST['nombre']);
         $descripcion = sanitizeInput($_POST['descripcion']);
-        $precio = floatval($_POST['precio']);
-        $stock = intval($_POST['stock']);
+        $precio = floatval($_POST['precio']); // Convertir a número decimal
+        $stock = intval($_POST['stock']); // Convertir a entero
         $categoria = sanitizeInput($_POST['categoria']);
         $imagen_url = sanitizeInput($_POST['imagen_url']);
 
-        // Manejar subida de imagen local si se proporcionó una
+        // Procesar subida de imagen local si el usuario proporcionó un archivo
         if (isset($_FILES['imagen_archivo']) && $_FILES['imagen_archivo']['error'] === UPLOAD_ERR_OK) {
+            // Crear directorio de uploads si no existe
             $uploadDir = __DIR__ . '/uploads/';
             if (!is_dir($uploadDir)) {
                 mkdir($uploadDir, 0777, true);
             }
+            // Generar nombre único para el archivo con timestamp
             $fileName = time() . '_' . preg_replace('/[^a-zA-Z0-9.\-_]/', '', basename($_FILES['imagen_archivo']['name']));
             $targetPath = $uploadDir . $fileName;
+            // Mover archivo subido a la carpeta de destino
             if (move_uploaded_file($_FILES['imagen_archivo']['tmp_name'], $targetPath)) {
-                $imagen_url = 'uploads/' . $fileName;
+                $imagen_url = 'uploads/' . $fileName; // Usar ruta relativa en BD
             }
         }
 
-        $destacado = $_POST['destacado'] ?? 'no';
+        $destacado = $_POST['destacado'] ?? 'no'; // Producto destacado por defecto es 'no'
         $proveedor = sanitizeInput($_POST['proveedor']);
 
+        // ===== CREAR nuevo producto =====
         if ($_POST['action_type'] === 'create') {
             $stmt = $pdo->prepare("INSERT INTO productos (nombre, descripcion, precio, stock, categoria, imagen_url, destacado, proveedor) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
             if ($stmt->execute([$nombre, $descripcion, $precio, $stock, $categoria, $imagen_url, $destacado, $proveedor])) {
                 $success = "Producto creado con éxito.";
-                $action = 'list';
+                $action = 'list'; // Volver a la lista después de crear
             } else {
                 $error = "Error al crear producto.";
             }
-        } elseif ($_POST['action_type'] === 'edit') {
-            $id = intval($_POST['id']);
+        } 
+        // ===== EDITAR producto existente =====
+        elseif ($_POST['action_type'] === 'edit') {
+            $id = intval($_POST['id']); // ID del producto a actualizar
             $stmt = $pdo->prepare("UPDATE productos SET nombre=?, descripcion=?, precio=?, stock=?, categoria=?, imagen_url=?, destacado=?, proveedor=? WHERE id=?");
             if ($stmt->execute([$nombre, $descripcion, $precio, $stock, $categoria, $imagen_url, $destacado, $proveedor, $id])) {
                 $success = "Producto actualizado con éxito.";
-                $action = 'list';
+                $action = 'list'; // Volver a la lista después de editar
             } else {
                 $error = "Error al actualizar producto.";
             }
         }
     }
-} elseif (isset($_GET['delete'])) {
-    $id = intval($_GET['delete']);
+} 
+// ===== ELIMINAR producto =====
+elseif (isset($_GET['delete'])) {
+    $id = intval($_GET['delete']); // ID del producto a eliminar
     $stmt = $pdo->prepare("DELETE FROM productos WHERE id = ?");
     if ($stmt->execute([$id])) {
         $success = "Producto borrado con éxito.";
     } else {
         $error = "Error al borrar producto.";
     }
-    $action = 'list';
+    $action = 'list'; // Volver a la lista después de eliminar
 }
 
 require_once 'includes/header.php';
@@ -89,6 +104,7 @@ require_once 'includes/header.php';
 
 <?php if ($action === 'list'): ?>
     <?php
+    // Obtener todos los productos ordenados por más recientes primero
     $stmt = $pdo->query("SELECT * FROM productos ORDER BY id DESC");
     $productos = $stmt->fetchAll();
     ?>
@@ -165,23 +181,30 @@ require_once 'includes/header.php';
 
 <?php elseif ($action === 'create' || $action === 'edit'): ?>
     <?php
+    // Obtener todas las categorías activas ordenadas por orden de visualización
+    $stmt_categorias = $pdo->query("SELECT id, nombre FROM categorias WHERE activa = 'si' ORDER BY orden ASC");
+    $categorias_list = $stmt_categorias->fetchAll();
+    
+    // Valores por defecto para un nuevo producto
     $p = [
         'id' => '',
         'nombre' => '',
         'descripcion' => '',
         'precio' => '',
         'stock' => '',
-        'categoria' => 'Perros',
+        'categoria' => 'Electronica',
         'imagen_url' => '',
         'destacado' => 'no',
         'proveedor' => ''
     ];
+    
+    // Si es EDICIÓN, cargar datos del producto de la BD
     if ($action === 'edit' && isset($_GET['id'])) {
         $stmt = $pdo->prepare("SELECT * FROM productos WHERE id = ?");
         $stmt->execute([$_GET['id']]);
         $data = $stmt->fetch();
         if ($data)
-            $p = $data;
+            $p = $data; // Sobrescribir valores por defecto con datos del producto
     }
     ?>
     <div class="card shadow-sm border-0">
@@ -228,15 +251,15 @@ require_once 'includes/header.php';
                     <div class="col-md-4">
                         <label for="categoria" class="form-label">Categoría *</label>
                         <select class="form-select" id="categoria" name="categoria">
-                            <option value="Perros" <?= $p['categoria'] == 'Perros' ? 'selected' : '' ?>>Perros</option>
-                            <option value="Gatos" <?= $p['categoria'] == 'Gatos' ? 'selected' : '' ?>>Gatos</option>
-                            <option value="Aves" <?= $p['categoria'] == 'Aves' ? 'selected' : '' ?>>Aves</option>
-                            <option value="Peces y Reptiles" <?= $p['categoria'] == 'Peces y Reptiles' ? 'selected' : '' ?>>
-                                Peces y Reptiles</option>
+                            <option value="">-- Selecciona una categoría --</option>
+                            <?php foreach ($categorias_list as $cat): ?>
+                                <option value="<?= htmlspecialchars($cat['nombre']) ?>" <?= $p['categoria'] == $cat['nombre'] ? 'selected' : '' ?>>
+                                    <?= htmlspecialchars($cat['nombre']) ?>
+                                </option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                 </div>
-
                 <div class="row mb-4">
                     <div class="col-md-8">
                         <label class="form-label">Imagen del Producto (URL o Archivo Local)</label>

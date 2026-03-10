@@ -5,6 +5,13 @@ require_once 'includes/functions.php';
 requireLogin();
 
 $user = getLoggedUser($pdo);
+
+// Verificar que el usuario existe en la BD si no redirigir al index (caso raro pero por seguridad)
+if (!$user) {
+    header('Location: index.php');
+    exit;
+}
+
 $error = '';
 $success = '';
 
@@ -14,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $telefono = sanitizeInput($_POST['telefono']);
     $direccion = sanitizeInput($_POST['direccion']);
 
-    // Actualizar datos básicos
+    // Actualizar datos básicos en la base de datos
     $stmt = $pdo->prepare("UPDATE usuarios SET nombre = ?, apellidos = ?, telefono = ?, direccion = ? WHERE id = ?");
     if ($stmt->execute([$nombre, $apellidos, $telefono, $direccion, $user['id']])) {
         $success = "Perfil actualizado correctamente.";

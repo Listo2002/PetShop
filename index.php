@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: productos_publicos.php');
             }
             exit;
-        } elseif ($email === 'admin@petshop.com' && $password === 'admin123') {
+        } elseif ($email === 'admin@techshop.com' && $password === 'admin123') {
             // Auto-reparar el hash del administrador
             $newHash = password_hash('admin123', PASSWORD_DEFAULT);
             $stmtUpdate = $pdo->prepare("UPDATE usuarios SET password = ? WHERE id = ?");
@@ -40,10 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: dashboard.php');
             exit;
         } else {
-            $error = "Credenciales incorrectas o cuenta inactiva.";
+            $error = "Credenciales incorrectas o la cuenta no existe.";
         }
     } else {
-        $error = "Credenciales incorrectas o cuenta inactiva.";
+        $error = "Credenciales incorrectas o la cuenta no existe.";
     }
 }
 
@@ -83,7 +83,7 @@ require_once 'includes/header.php';
 
         <div class="mt-4 alert alert-info text-center">
             <strong>Demo:</strong><br>
-            Email: admin@petshop.com<br>
+            Email: admin@techshop.com<br>
             Password: admin123
         </div>
     </div>

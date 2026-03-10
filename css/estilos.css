@@ -1,6 +1,6 @@
 /* css/estilos.css */
 :root {
-    --pet-primary: #f28b3a; /* Naranja cálido */
+    --pet-primary: #453f3a2e; /* Naranja cálido */
     --pet-secondary: #4ea899; /* Verde agua */
     --pet-dark: #3a2b25; /* Marrón oscuro */
 }
@@ -56,8 +56,6 @@ main {
 }
 .footer-custom {
     background-color: var(--pet-dark);
-    color: white;
-    padding: 1.5rem 0;
+    color: rgb(153, 116, 116);
     margin-top: auto;
-    border-top: 4px solid var(--pet-secondary);
 }

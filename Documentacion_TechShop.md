@@ -1,11 +1,11 @@
-# Documentación PetShop (Simulación PDF 10 Páginas)
+# Documentación Techshop (Simulación PDF 10 Páginas)
 
 ---
 *Página 1: Portada*
 # PROYECTO FINAL DAM2V
 ### Desarrollo de una Tienda Online Completa (SGE)
 **Alumno:** [Tu Nombre]
-**Aplicación:** PetShop
+**Aplicación:** Techshop
 **Curso:** 2025/2026
 
 ---
@@ -25,7 +25,7 @@
 ---
 *Página 3: 1. Introducción*
 ## 1. Introducción
-El proyecto **PetShop** surge de la necesidad de aplicar los conocimientos adquiridos durante el módulo de Sistemas de Gestión Empresarial en DAM. Se trata de un e-commerce integral desarrollado con tecnologías web tradicionales (PHP, MySQL, HTML, CSS, JavaScript) orientado a la venta de artículos y cuidado de mascotas.
+El proyecto **Techshop** surge de la necesidad de aplicar los conocimientos adquiridos durante el módulo de Sistemas de Gestión Empresarial en DAM. Se trata de un e-commerce integral desarrollado con tecnologías web tradicionales (PHP, MySQL, HTML, CSS, JavaScript) orientado a la venta de artículos.
 
 La web permite a usuarios realizar procesos de compra, registrarse, administrar su perfil, mientras el administrador dispone de un Dashboard y operaciones CRUD para cada entidad del sistema, garantizando la escalabilidad.
 
@@ -36,7 +36,7 @@ La web permite a usuarios realizar procesos de compra, registrarse, administrar 
 2. **Base de Datos (25%):** 4 tablas conectadas por FKs con más de 8 campos cada una.
 3. **CRUD Completo:** Listar, Crear, Editar, y Borrar con confirmaciones JS en cada entidad (Usuarios, Productos, Categorías, Pedidos). Incluye sistema de subida de imágenes para productos locales.
 4. **Funcionalidad Tienda:** Dashboard métricas, catálogo público, carrito mediante `sessionStorage`.
-5. **API Externa (10%):** Conexión con *The Dog API* utilizando Fetch API en JS Vanilla (actuando como catálogo anexo de venta cruzada).
+5. **API Externa (10%):** Conexión con *The fake store API* utilizando Fetch API en JS Vanilla (actuando como catálogo anexo de venta cruzada).
 6. **UI/UX (10%):** Bootstrap 5 implementado consistentemente, temática visual adaptada a tono cálido.
 7. **Código Limpio:** Nomenclatura camelCase, buenas prácticas de PDO.
 
@@ -78,8 +78,8 @@ Se ha utilizado el framework de CSS **Bootstrap 5** desde el CDN para ofrecer de
 ---
 *Página 8: 8. Integración API Externa*
 ## 8. Integración de API Externa
-Como requisito de datos abiertos/externos, se ha conectado con la API de `fakestore api`. 
-En el **Dashboard**, se utiliza AJAX/Fetch asíncrono en JavaScript para pintar un resumen de 3 razas de perros aleatorias.
+Como requisito de datos abiertos/externos, se ha conectado con la API de `The fake store API`. 
+En el **Dashboard**, se utiliza AJAX/Fetch asíncrono en JavaScript para pintar un resumen de 3 productos aleatorios.
 En la vista **`api_externa.php`**, los usuarios pueden listar visualmente estos artículos para ver fotos de perros y su temperamento. 
 
 ---
@@ -87,7 +87,7 @@ En la vista **`api_externa.php`**, los usuarios pueden listar visualmente estos 
 ## 9. Manual de Usuario (Simulado)
 
 1. **Instalación:** Lanzar XAMPP, importar `dump.sql`.
-2. **Acceso:** Abrir `localhost/PetShop`. Ingresar como `admin@petshop.com` / `admin123`.
+2. **Acceso:** Abrir `localhost/Techshop`. Ingresar como `admin@techshop.com` / `admin123`.
 3. **Flujo Cesta:** 
    - Dirígete a "Tienda". 
    - Presiona "Añadir" en productos variados para tus mascotas.
@@ -99,7 +99,7 @@ En la vista **`api_externa.php`**, los usuarios pueden listar visualmente estos 
 *Página 10: 10. Conclusiones*
 ## 10. Conclusiones y Mejoras
 **Conclusión:**
-"PetShop" ha cumplido su objetivo de demostrar la competencia en desarrollo de aplicaciones del lado del servidor interconectadas con bases de datos relacionales, manejando sesiones, APIs frontend y aplicando bases sólidas de diseño responsivo.
+"Techshop" ha cumplido su objetivo de demostrar la competencia en desarrollo de aplicaciones del lado del servidor interconectadas con bases de datos relacionales, manejando sesiones, APIs frontend y aplicando bases sólidas de diseño responsivo.
 
 **Mejoras a futuro:**
 - Tablas intermedias de "Líneas de pedido" para reflejar con detalle qué productos y qué cantidad exactamente se ha comprado, antes que solo reflejarlos en una sola tabla principal por simplicidad en este MVP.

@@ -3,7 +3,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     actualizarCarritoUI();
 });
-
+// Funciones para gestionar el carrito de compras usando sessionStorage
 function agregarAlCarrito(id, nombre, precio, imagenUrl) {
     let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
 
@@ -26,14 +26,14 @@ function agregarAlCarrito(id, nombre, precio, imagenUrl) {
     // Feedback visual opcional
     alert(nombre + ' añadido al carrito.');
 }
-
+// Función para quitar un producto del carrito
 function quitarDelCarrito(id) {
     let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
     carrito = carrito.filter(item => item.id != id);
     sessionStorage.setItem('carrito', JSON.stringify(carrito));
     actualizarCarritoUI();
 }
-
+// Función para cambiar la cantidad de un producto en el carrito
 function cambiarCantidad(id, mod) {
     let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
     let index = carrito.findIndex(item => item.id == id);
@@ -47,7 +47,7 @@ function cambiarCantidad(id, mod) {
     sessionStorage.setItem('carrito', JSON.stringify(carrito));
     actualizarCarritoUI();
 }
-
+// Función para actualizar la interfaz del carrito
 function actualizarCarritoUI() {
     let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
     let count = 0;
@@ -95,7 +95,7 @@ function actualizarCarritoUI() {
     if (cartContainerElem) cartContainerElem.innerHTML = html;
     if (cartTotalElem) cartTotalElem.innerText = total.toFixed(2);
 }
-
+// Función para realizar el pedido (enviar los datos al servidor)
 function realizarPedido() {
     let carrito = JSON.parse(sessionStorage.getItem('carrito')) || [];
     if (carrito.length === 0) {

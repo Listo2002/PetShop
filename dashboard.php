@@ -150,7 +150,7 @@ require_once 'includes/header.php';
         </div>
     </div>
 
-    <!-- Novedades Externas (The Dog API) -->
+    <!-- Novedades Externas (The Fake Store API) -->
     <div class="col-md-4 mb-4">
         <div class="card shadow-sm h-100">
             <div class="card-header bg-white">
@@ -158,7 +158,7 @@ require_once 'includes/header.php';
             </div>
             <div class="card-body">
                 <div id="externalApiWidget" class="row gx-2">
-                    <!-- Aquí se cargan 3 perros de The Dog API vía JS -->
+                    <!-- Aquí se cargan 3 productos de The Fake Store API vía JS -->
                 </div>
             </div>
         </div>
@@ -166,7 +166,7 @@ require_once 'includes/header.php';
 </div>
 
 <script>
-    // Cargar 3 perros para el widget
+    // Cargar 3 productos para el widget
     document.addEventListener('DOMContentLoaded', () => {
         fetch('https://fakestoreapi.com/products?limit=3')
             .then(res => res.json())

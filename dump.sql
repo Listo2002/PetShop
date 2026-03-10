@@ -1,4 +1,4 @@
-CREATE DATABASE IF NOT EXISTS petshop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS techshop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE techshop;
 
 -- Tabla: usuarios
@@ -36,7 +36,7 @@ CREATE TABLE IF NOT EXISTS productos (
     descripcion TEXT,
     precio DECIMAL(10, 2) NOT NULL,
     stock INT NOT NULL DEFAULT 0,
-    categoria ENUM('Perros', 'Gatos', 'Aves', 'Peces y Reptiles') NOT NULL,
+    categoria ENUM('Electronica', 'Ropa', 'Hogar') NOT NULL,
     imagen_url VARCHAR(255),
     fecha_alta DATETIME DEFAULT CURRENT_TIMESTAMP,
     destacado ENUM('si', 'no') DEFAULT 'no',
@@ -60,35 +60,35 @@ CREATE TABLE IF NOT EXISTS pedidos (
 
 -- Datos iniciales: categorias (solo para estructura si hiciera falta luego)
 INSERT INTO categorias (nombre, descripcion, activa) VALUES
-('Perros', 'Alimentos, juguetes y accesorios para perros', 'si'),
-('Gatos', 'Alimentos, rascadores y accesorios para gatos', 'si'),
-('Aves', 'Jaulas, mixturas y accesorios para aves', 'si'),
-('Peces y Reptiles', 'Acuarios, terrarios y alimentación especializada', 'si');
+('Electronica', 'Dispositivos, accesorios y gadgets tecnológicos', 'si'),
+('Ropa', 'Prendas de vestir, calzado y complementos de moda', 'si'),
+('Hogar', 'Artículos y pequeños electrodomésticos para el hogar', 'si');
+
 
 -- Datos iniciales: productos (20 productos)
 INSERT INTO productos (nombre, descripcion, precio, stock, categoria, imagen_url, destacado, proveedor) VALUES
-('Pienso Premium Adulto 15kg', 'Alimento seco completo para perros adultos de razas medianas y grandes', 45.99, 50, 'Perros', 'https://www.kiwoko.com/dw/image/v2/BDTJ_PRD/on/demandware.static/-/Sites-master-catalog-kiwoko/default/dw4c2f6a5b/images/pienso-perro/royal-canin-medium-adult-15kg.png', 'si', 'Royal Canin'),
-('Collar Antiparasitario Seresto', 'Protección contra pulgas y garrapatas hasta 8 meses para perros', 35.50, 120, 'Perros', 'https://www.tiendanimal.es/on/demandware.static/-/Sites-tiendanimal-master/default/dw0b9d2a92/images/large/seresto-collar-antiparasitario-perros.jpg', 'si', 'Bayer'),
-('Correa Extensible Flexi 5m', 'Correa retráctil resistente para perros de hasta 25kg', 18.00, 30, 'Perros', 'https://www.piensosraposo.es/1508-large_default/correa-extensible-flexi-new-neon-con-cinta-de-5-m.jpg', 'si', 'Flexi'),
-('Cama Ortopédica Grande', 'Cama viscoelástica para aliviar articulaciones de perros mayores', 65.00, 45, 'Perros', 'https://www.zooplus.es/magazine/wp-content/uploads/2019/03/cama-ortopedica-perro.jpg', 'no', 'Trixie'),
-('Juguete Kong Classic', 'Juguete de caucho resistente para rellenar con premios', 12.00, 80, 'Perros', 'https://www.kiwoko.com/dw/image/v2/BDTJ_PRD/on/demandware.static/-/Sites-master-catalog-kiwoko/default/dw9c7b4f82/images/juguetes-perro/kong-classic-rojo.png', 'no', 'Kong'),
-('Champú Avena Calmante', 'Champú especial para perros con piel sensible o alergias', 9.50, 150, 'Perros', 'https://static.miscota.com/media/1/photos/products/052046/artero_champu_relax_250_ml_1_x1.jpg', 'no', 'Artero'),
-('Pienso Gatos Esterilizados 10kg', 'Control de peso y salud urinaria para gatos esterilizados', 39.99, 200, 'Gatos', 'https://www.zooplus.es/magazine/wp-content/uploads/2021/06/pienso-gatos-esterilizados.jpg', 'si', 'Purina Pro Plan'),
-('Arena Aglomerante Lavanda 8L', 'Arena de bentonita con alto poder de absorción y olor a lavanda', 14.50, 100, 'Gatos', 'https://www.sanicat.com/content/dam/sanicat/pim/es/products/clumping/lavanda/Sanicat-Lavender-10L-packshot.png', 'si', 'Sanicat'),
-('Rascador Árbol 120cm', 'Torre rascador con plataformas y cueva para descanso', 85.00, 20, 'Gatos', 'https://www.zooplus.es/magazine/wp-content/uploads/2019/03/rascador-para-gatos.jpg', 'no', 'Trixie'),
-('Fuente de Agua Automática', 'Bebedero de flujo continuo con filtro de carbón activo', 28.00, 80, 'Gatos', 'https://www.kiwoko.com/dw/image/v2/BDTJ_PRD/on/demandware.static/-/Sites-master-catalog-kiwoko/default/dw9e96e65a/images/bebederos-gatos/catit-flower-fountain.png', 'si', 'Catit'),
-('Juguete Caña con Plumas', 'Caña extensible interactiva para estimular el instinto de caza', 5.50, 60, 'Gatos', 'https://static.miscota.com/media/1/photos/products/007869/juguete_varita_para_gatos_con_plumas_1_x1.jpg', 'no', 'Zolia'),
-('Snacks Dentales con Salmón', 'Premios crujientes para ayudar a limpiar los dientes del gato', 3.00, 120, 'Gatos', 'https://static.miscota.com/media/1/photos/products/244005/snacks_dentales_gatos_salmon_1_x1.jpg', 'no', 'Whiskas'),
-('Mixtura Canarios 5kg', 'Mezcla equilibrada de semillas para canarios de canto y color', 12.50, 40, 'Aves', 'https://static.miscota.com/media/1/photos/products/055731/versele_laga_prestige_canarios_1_x1.jpg', 'si', 'Versele-Laga'),
-('Jaula Amplia para Agapornis', 'Jaula metálica con accesorios y bandeja extraíble', 45.00, 25, 'Aves', 'https://www.kiwoko.com/dw/image/v2/BDTJ_PRD/on/demandware.static/-/Sites-master-catalog-kiwoko/default/dw1a9db646/images/jaulas-aves/voltrega-jaula-agapornis-138.jpg', 'si', 'Voltrega'),
-('Hueso de Jibia Nutritivo', 'Suplemento de calcio natural para picos y plumaje sano', 2.50, 50, 'Aves', 'https://static.miscota.com/media/1/photos/products/001709/vitakraft_hueso_de_jibia_1_x1.jpg', 'no', 'Vitakraft'),
-('Acuario LED 60 Litros', 'Kit completo de acuario con filtro interno y luz LED día/noche', 110.00, 15, 'Peces y Reptiles', 'https://www.tiendanimal.es/on/demandware.static/-/Sites-tiendanimal-master/default/dwb3b77fa2/images/large/tetra-acuario-starter-line-54l-led.jpg', 'si', 'Tetra'),
-('Alimento Escamas Peces Tropicales', 'Comida diaria en escamas flotantes y hundibles', 8.50, 70, 'Peces y Reptiles', 'https://static.miscota.com/media/1/photos/products/013562/tetramin_escamas_1_x1.jpg', 'no', 'TetraMin'),
-('Manta Térmica Reptiles 14W', 'Fuente de calor para fondo de terrarios de reptiles', 22.00, 80, 'Peces y Reptiles', 'https://static.miscota.com/media/1/photos/products/051681/exo_terra_heat_mat_1_x1.jpg', 'no', 'Exo Terra'),
-('Lámpara UVB Desértica', 'Luz especializada para sintetizar vitamina D3 en reptiles', 18.00, 100, 'Peces y Reptiles', 'https://static.miscota.com/media/1/photos/products/051690/exo_terra_reptile_uvb150_1_x1.jpg', 'no', 'Exo Terra'),
-('Filtro Mochila Cascada', 'Filtro externo para acuarios pequeños y medianos, fácil limpieza', 25.00, 60, 'Peces y Reptiles', 'https://static.miscota.com/media/1/photos/products/014327/aquaclear_filtro_mochila_1_x1.jpg', 'no', 'Aquaclear');
+('Smartphone Galaxy', 'Teléfono inteligente de última generación', 599.99, 50, 'Electronica', 'https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg', 'si', 'Samsung'),
+('Auriculares Inalámbricos', 'Auriculares Bluetooth con cancelación de ruido', 89.50, 120, 'Electronica', 'https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg', 'si', 'Sony'),
+('Portátil Pro', 'Ordenador portátil para profesionales', 1200.00, 30, 'Electronica', 'https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg', 'si', 'Dell'),
+('Monitor 4K', 'Monitor Ultra HD de 27 pulgadas', 350.00, 45, 'Electronica', 'https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg', 'no', 'LG'),
+('Teclado Mecánico', 'Teclado retroiluminado RGB', 75.00, 80, 'Electronica', 'https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg', 'no', 'Logitech'),
+('Ratón Gaming', 'Ratón óptico de alta precisión', 40.00, 150, 'Electronica', 'https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg', 'no', 'Razer'),
+('Camiseta Algodón Blanca', 'Camiseta básica cómoda', 15.99, 200, 'Ropa', 'https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg', 'si', 'Basic Wear'),
+('Pantalones Vaqueros', 'Vaqueros clásicos azules', 45.00, 100, 'Ropa', 'https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg', 'si', 'Levis'),
+('Chaqueta de Cuero', 'Chaqueta de cuero auténtico', 120.00, 20, 'Ropa', 'https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg', 'no', 'Leather Co.'),
+('Zapatillas Deportivas', 'Zapatillas para running', 65.00, 80, 'Ropa', 'https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_.jpg', 'si', 'Nike'),
+('Sudadera con Capucha', 'Sudadera cálida para invierno', 35.00, 60, 'Ropa', 'https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2.jpg', 'no', 'Champion'),
+('Gafas de Sol', 'Gafas de sol polarizadas', 25.00, 120, 'Ropa', 'https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_.jpg', 'no', 'RayBan'),
+('Reloj Inteligente', 'Smartwatch con monitor de ritmo cardíaco', 150.00, 40, 'Electronica', 'https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_.jpg', 'si', 'Apple'),
+('Cafetera Espresso', 'Cafetera de bomba tradicional', 85.00, 25, 'Hogar', 'https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_.jpg', 'si', 'DeLonghi'),
+('Batidora de Vaso', 'Batidora multifunción 1000W', 45.00, 50, 'Hogar', 'https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg', 'no', 'Braun'),
+('Aspiradora Robot', 'Robot aspirador inteligente', 220.00, 15, 'Hogar', 'https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_.jpg', 'si', 'iRobot'),
+('Lámpara de Mesa', 'Lámpara LED regulable', 30.00, 70, 'Hogar', 'https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg', 'no', 'Philips'),
+('Juego de Sábanas', 'Sábanas 100% algodón', 40.00, 80, 'Hogar', 'https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg', 'no', 'Home Tex'),
+('Cojines Decorativos', 'Pack de 2 cojines estampados', 20.00, 100, 'Hogar', 'https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_.jpg', 'no', 'Ikea'),
+('Sartén Antiadherente', 'Sartén de 24cm resistente', 25.00, 60, 'Hogar', 'https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_.jpg', 'no', 'Tefal');
 
 
 -- Usuario admin por defecto (password: admin123 -> $2y$10$B00aE3.bBq7fH1C6bS/wI.eLgW/Gxg/zMhF./a2s30N4r7sM.sY9C)
 INSERT INTO usuarios (nombre_usuario, email, password, nombre, apellidos, telefono, direccion, rol) VALUES
-('admin', 'admin@petshop.com', '$2y$10$B00aE3.bBq7fH1C6bS/wI.eLgW/Gxg/zMhF./a2s30N4r7sM.sY9C', 'Administrador', 'Sistema', '123456789', 'Calle Principal 1', 'admin');
+('admin', 'admin@techshop.com', '$2y$10$B00aE3.bBq7fH1C6bS/wI.eLgW/Gxg/zMhF./a2s30N4r7sM.sY9C', 'Administrador', 'Sistema', '123456789', 'Calle Principal 1', 'admin');

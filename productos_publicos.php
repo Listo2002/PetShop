@@ -21,6 +21,10 @@ $stmt = $pdo->prepare("SELECT * FROM productos $where ORDER BY id DESC");
 $stmt->execute($params);
 $productos = $stmt->fetchAll();
 
+// Obtener categorías dinámicamente
+$stmt_categorias = $pdo->query("SELECT id, nombre FROM categorias WHERE activa = 'si' ORDER BY orden ASC");
+$categorias_list = $stmt_categorias->fetchAll();
+
 require_once 'includes/header.php';
 ?>
 
@@ -35,10 +39,11 @@ require_once 'includes/header.php';
             <div class="col-md-3">
                 <select class="form-select" name="categoria">
                     <option value="">Todas las categorías</option>
-                    <option value="Perros" <?= (isset($_GET['categoria']) && $_GET['categoria'] == 'Perros') ? 'selected' : '' ?>>Perros</option>
-                    <option value="Gatos" <?= (isset($_GET['categoria']) && $_GET['categoria'] == 'Gatos') ? 'selected' : '' ?>>Gatos</option>
-                    <option value="Aves" <?= (isset($_GET['categoria']) && $_GET['categoria'] == 'Aves') ? 'selected' : '' ?>>Aves</option>
-                    <option value="Peces y Reptiles" <?= (isset($_GET['categoria']) && $_GET['categoria'] == 'Peces y Reptiles') ? 'selected' : '' ?>>Peces y Reptiles</option>
+                    <?php foreach ($categorias_list as $cat): ?>
+                        <option value="<?= htmlspecialchars($cat['nombre']) ?>" <?= (isset($_GET['categoria']) && $_GET['categoria'] == $cat['nombre']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($cat['nombre']) ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
             </div>
             <div class="col-md-2">
