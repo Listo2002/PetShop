@@ -30,7 +30,7 @@ Proyecto Final DAM2V.
 5. **Acceso:**
    - Accede mediante el navegador: `http://localhost/TechShop`
    - **Usuario Demo:**
-     - **Email:** admin@petshop.com
+     - **Email:** admin@techshop.com
      - **Contraseña:** admin123 (Cuenta con auto-reparación de hash al primer login)
 
 ## Estructura
